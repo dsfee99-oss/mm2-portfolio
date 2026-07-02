@@ -48,4 +48,4 @@ python -m venv .venv
 - `git status --short`로 의도하지 않은 파일이 섞이지 않았는지 확인합니다.
 - `rg`로 회사명, 거래처명, 선박명, 사용자명, 로컬 경로, IP 주소가 남아 있지 않은지 확인합니다.
 - Excel, PPT, PDF, 로그, 설정 파일이 커밋 대상에 들어가지 않았는지 확인합니다.
-- GitHub public 전환 전 README, `docs/architecture.md`, `docs/publication_review.md`를 웹 화면에서 다시 확인합니다.
+- GitHub public 전환 전 README, `architecture.md`, `docs/publication_review.md`를 웹 화면에서 다시 확인합니다.

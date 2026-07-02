@@ -9,7 +9,7 @@ GitHub 공개 전 확인용 문서입니다.
 | 실행 코드 | `app.py`, `mm2_portfolio/` | 샘플 데이터만 읽는 포트폴리오용 축약 코드입니다. |
 | 화면 | `templates/`, `static/` | 샘플 검증 화면입니다. |
 | 샘플 데이터 | `sample_data/*.csv` | 임의 금액과 가명만 포함한 공개용 데이터입니다. |
-| 문서 | `README.md`, `docs/architecture.md` | 공개용 설명 문서입니다. |
+| 문서 | `README.md`, `architecture.md` | 공개용 설명 문서입니다. |
 | 테스트 | `tests/` | 샘플 검증 로직과 Excel 출력 구조를 확인합니다. |
 | 안전장치 | `.gitignore` | 민감 파일과 실행 결과가 커밋되지 않도록 차단합니다. |
 

@@ -33,6 +33,26 @@
 | 검증 상태 요약 | 정상, 허용 차이, 검토 필요, 중요 차이 건수를 API와 화면에 표시합니다. |
 | Excel 산출물 | 검증 결과를 Summary, Statement Check, Vessel P&L, Inventory 시트로 저장합니다. |
 
+## 화면 예시
+
+아래 이미지는 공개 가능한 샘플 화면입니다. 실제 파일명, 원천 시스템 정보, 금액처럼 내부 정보로 볼 수 있는 부분은 마스킹했습니다.
+
+### 결산 명세서 생성
+
+![결산 명세서 생성 화면](docs/screenshots/statement-menu.png)
+
+### 결산보고 PPT 생성
+
+![결산보고 PPT 생성 화면](docs/screenshots/ppt-menu.png)
+
+### 세금계산서 대사
+
+![세금계산서 대사 화면](docs/screenshots/tax-invoice-menu.png)
+
+### 주석 작성
+
+![주석 작성 화면](docs/screenshots/note-editor-menu.png)
+
 ## 기술 스택
 
 - Python 3.11+
@@ -89,5 +109,5 @@ python -m venv .venv
 
 ## 구조와 작업 가이드
 
-전체 구조와 데이터 흐름은 [docs/architecture.md](docs/architecture.md)를 참고하세요.
+전체 구조와 데이터 흐름은 [architecture.md](architecture.md)를 참고하세요.
 공개본 작업 범위와 민감정보 제외 기준은 [AGENTS.md](AGENTS.md)에 정리했습니다.
