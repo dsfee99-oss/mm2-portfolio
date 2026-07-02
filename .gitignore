@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.venv/
+venv/
+
+# Local runtime output
+runtime/
+userdata/
+uploads/
+upload/
+output/
+outputs/
+logs/
+tmp/
+temp/
+*.log
+
+# Real accounting source/output files must not be committed
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.csv
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.pdf
+
+# Keep only intentionally anonymized sample CSV files
+!sample_data/
+!sample_data/*.csv
+
+# Secrets and local settings
+.env
+.env.*
+config/
+*.key
+*.pem
+*secret*
+*credential*
+*api_key*
+app_settings.json
+build_meta.json
+skills-lock.json
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

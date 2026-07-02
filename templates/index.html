@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MM2 Portfolio Sample</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">M2</div>
+          <div>
+            <div class="brand-title">MM2</div>
+            <div class="brand-sub">PORTFOLIO SAMPLE</div>
+          </div>
+        </div>
+
+        <div class="search-box">샘플 업무 검색</div>
+
+        <nav class="nav" aria-label="포트폴리오 샘플 메뉴">
+          <div class="nav-section">
+            <div class="nav-label"><span>1</span> 결산 마감 작업</div>
+            <button class="nav-item active" type="button" data-page="statement"><span class="nav-icon sheet"></span>결산 명세서<span class="nav-badge ready">준비</span></button>
+            <button class="nav-item" type="button" data-page="verify"><span class="nav-icon check"></span>원장 대사<span class="nav-badge review">검토</span></button>
+            <button class="nav-item" type="button" data-page="ppt"><span class="nav-icon report"></span>결산보고 PPT<span class="nav-badge muted">샘플</span></button>
+          </div>
+          <div class="nav-section">
+            <div class="nav-label"><span>2</span> 분석 자료</div>
+            <button class="nav-item" type="button" data-page="pnl"><span class="nav-icon vessel"></span>선박별 손익<span class="nav-badge ready">완료</span></button>
+            <button class="nav-item" type="button" data-page="inventory"><span class="nav-icon dot"></span>재고 검증<span class="nav-badge review">차이</span></button>
+          </div>
+          <div class="nav-section">
+            <div class="nav-label"><span>3</span> 관리</div>
+            <button class="nav-item subtle" type="button" data-page="history"><span class="nav-icon history"></span>생성 이력</button>
+            <button class="nav-item subtle" type="button" data-page="settings"><span class="nav-icon settings"></span>샘플 설정</button>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>공개용 데모</strong>
+          <span>실제 회사 자료 없이 샘플 CSV만 사용</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topline">
+            <span>PORTFOLIO</span>
+            <span>2026-06 SAMPLE CLOSE</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <h1 id="pageTitle">결산 명세서</h1>
+              <p id="pageDesc">계정별 원천파일 준비 상태를 확인하고 선택한 명세서만 생성하는 샘플 화면입니다.</p>
+            </div>
+            <div class="top-actions">
+              <span class="server-chip">Local sample</span>
+              <button id="runReview" class="primary-action" type="button">샘플 검증 실행</button>
+              <a class="secondary-action" href="/api/report">Excel 리포트</a>
+            </div>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="page active" id="page-statement" data-page-panel="statement">
+            <div class="flow-strip" aria-label="명세서 생성 흐름">
+              <span class="flow-chip active"><strong>1</strong> 입력</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-chip active"><strong>2</strong> 파일 확인</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-chip"><strong>3</strong> 결산 명세서 생성</span>
+            </div>
+
+            <section class="sticky-panel">
+              <div class="tabs" role="tablist" aria-label="명세서 탭">
+                <button class="tab active" type="button" data-stmt-tab="generate">명세서 생성</button>
+                <button class="tab" type="button" data-stmt-tab="loss">손실충당금</button>
+                <button class="tab" type="button" data-stmt-tab="files">파일 관리</button>
+              </div>
+              <div class="run-state">
+                <span class="status-pill wait">대기</span>
+                <span>선택 항목만 생성 · 기존 파일은 샘플로 대체</span>
+              </div>
+            </section>
+
+            <div class="stmt-panel active" id="stmt-panel-generate" data-stmt-panel="generate">
+              <section class="summary-grid" id="summaryGrid" aria-live="polite"></section>
+
+              <section class="statement-run-check warn" aria-live="polite">
+                <div>
+                  <span class="panel-kicker">생성 전 확인</span>
+                  <strong>선택 계정과 필수 파일을 확인합니다</strong>
+                  <p>원본 앱처럼 먼저 계정을 고르고, 필요한 원천파일이 준비됐는지 확인한 뒤 실행합니다.</p>
+                </div>
+                <div class="run-check-actions">
+                  <span id="runReadiness" class="readiness-chip warn">준비 필요</span>
+                  <button type="button" class="secondary-action" data-show-tab="files">필요 파일 보기</button>
+                  <button type="button" class="primary-action" data-run-from-panel>생성하기</button>
+                </div>
+              </section>
+
+              <section class="statement-account-card">
+                <div class="acc-scope-bar">
+                  <div>
+                    <div class="acc-scope-title">생성 대상</div>
+                    <div class="acc-scope-sub">선택된 계정과 관련 보조 시트를 결산 명세서에 포함합니다.</div>
+                  </div>
+                  <span id="selectionSummary" class="mini-badge">선택 0 / 0</span>
+                </div>
+
+                <div class="statement-account-tools">
+                  <div class="account-tools-main">
+                    <div class="account-status-filter" aria-label="계정 상태 필터">
+                      <button type="button" class="account-filter-chip active" data-account-filter="all">전체</button>
+                      <button type="button" class="account-filter-chip" data-account-filter="missing">파일 필요</button>
+                      <button type="button" class="account-filter-chip" data-account-filter="ready">준비 완료</button>
+                      <button type="button" class="account-filter-chip" data-account-filter="error">오류</button>
+                    </div>
+                    <div class="account-search-wrap">
+                      <input type="text" id="accountSearch" class="account-search" placeholder="계정/생성 시트 검색">
+                    </div>
+                  </div>
+                  <label class="account-tools-select">
+                    <input type="checkbox" id="selectAllAccounts">
+                    <span>전체 선택</span>
+                  </label>
+                </div>
+
+                <div id="accountBoard" class="account-board" aria-live="polite"></div>
+              </section>
+            </div>
+
+            <div class="stmt-panel" id="stmt-panel-loss" data-stmt-panel="loss" hidden>
+              <section class="work-card">
+                <div class="card-head">
+                  <div>
+                    <h2>손실충당금 원천파일</h2>
+                    <p>전월 산출물과 보조자료를 모아 대손 관련 명세서를 생성하는 흐름입니다.</p>
+                  </div>
+                  <span class="mini-badge">Sample only</span>
+                </div>
+                <div class="loss-grid">
+                  <div class="loss-slot ready"><strong>전월 손실충당금</strong><span>sample_loss_allowance_prior.xlsx</span><em>준비</em></div>
+                  <div class="loss-slot review"><strong>채권 Aging</strong><span>sample_receivable_aging.csv</span><em>검토 필요</em></div>
+                  <div class="loss-slot ready"><strong>선박별 손익</strong><span>sample_vessel_profit_2026_06.csv</span><em>준비</em></div>
+                  <div class="loss-slot muted"><strong>운임선물 정리</strong><span>해당 월 거래 없음</span><em>제외</em></div>
+                </div>
+              </section>
+            </div>
+
+            <div class="stmt-panel" id="stmt-panel-files" data-stmt-panel="files" hidden>
+              <section class="source-period-strip">
+                <div>
+                  <h2>파일 기준월</h2>
+                  <p>업로드한 파일은 선택한 결산월 기준으로 보관됩니다.</p>
+                </div>
+                <div class="month-grid" aria-label="파일 기준월">
+                  <button type="button">01</button><button type="button">02</button><button type="button">03</button>
+                  <button type="button">04</button><button type="button">05</button><button type="button" class="active">06</button>
+                  <button type="button">07</button><button type="button">08</button><button type="button">09</button>
+                  <button type="button">10</button><button type="button">11</button><button type="button">12</button>
+                </div>
+              </section>
+
+              <section class="workspace-grid">
+                <article class="work-card source-card">
+                  <div class="card-head">
+                    <div>
+                      <h2>공용 원천 파일</h2>
+                      <p>계정별 생성에 함께 쓰이는 샘플 파일입니다.</p>
+                    </div>
+                    <span class="mini-badge">2026.06</span>
+                  </div>
+                  <div class="source-list" id="sourceList"></div>
+                </article>
+
+                <article class="work-card source-card">
+                  <div class="card-head">
+                    <div>
+                      <h2>계정별 보조 파일</h2>
+                      <p>특정 명세서에만 필요한 샘플 자료입니다.</p>
+                    </div>
+                  </div>
+                  <div class="source-list" id="supportSourceList"></div>
+                </article>
+              </section>
+            </div>
+
+            <section class="work-card result-card">
+              <div class="card-head">
+                <div>
+                  <h2>검증 결과</h2>
+                  <p>금액 차이, 손익, 재고 차이를 상태값으로 분류합니다.</p>
+                </div>
+                <div class="result-tools">
+                  <button class="ghost-action active" type="button" data-result-filter="all">전체</button>
+                  <button class="ghost-action" type="button" data-result-filter="blocked">중요 차이</button>
+                  <button class="ghost-action" type="button" data-result-filter="review">검토 필요</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>구분</th>
+                      <th>대상</th>
+                      <th>차이/이익</th>
+                      <th>상태</th>
+                      <th>메모</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resultRows">
+                    <tr>
+                      <td colspan="5">샘플 검증 실행 버튼을 눌러 결과를 확인하세요.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" id="page-verify" data-page-panel="verify" hidden>
+            <div class="flow-strip">
+              <span class="flow-chip active"><strong>1</strong> 원장 로드</span><span class="flow-arrow">→</span>
+              <span class="flow-chip active"><strong>2</strong> 금액 대사</span><span class="flow-arrow">→</span>
+              <span class="flow-chip"><strong>3</strong> 차이 검토</span>
+            </div>
+            <section class="work-card page-placeholder">
+              <h2>원장 대사</h2>
+              <p>명세서 금액과 원장 금액을 비교해 허용 차이, 검토 필요, 중요 차이를 표시합니다.</p>
+              <div class="mini-table">
+                <span>Cash and cash equivalents</span><strong class="status-ok">정상</strong>
+                <span>Prepaid expenses</span><strong class="status-within_tolerance">허용 차이</strong>
+                <span>Accounts payable</span><strong class="status-blocked">중요 차이</strong>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" id="page-ppt" data-page-panel="ppt" hidden>
+            <section class="work-card page-placeholder">
+              <h2>결산보고 PPT</h2>
+              <p>보고용 PPT 생성을 위한 소스 매핑, 숫자 검증, 다운로드 흐름을 샘플로 보여줍니다.</p>
+              <div class="source-list compact">
+                <div class="source-item ready"><div><div class="source-title">PPT 템플릿</div><div class="source-meta">sample_close_report_template.pptx</div></div><span class="source-status ready">준비</span></div>
+                <div class="source-item review"><div><div class="source-title">슬라이드 숫자 소스</div><div class="source-meta">sample_ppt_source.xlsx</div></div><span class="source-status review">검토</span></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" id="page-pnl" data-page-panel="pnl" hidden>
+            <section class="work-card page-placeholder">
+              <h2>선박별 손익</h2>
+              <p>가명 선박별 매출, 항해비, 고정비, 연료비를 재계산하고 이익률을 표시합니다.</p>
+              <div class="mini-table" id="pnlMiniTable"></div>
+            </section>
+          </section>
+
+          <section class="page" id="page-inventory" data-page-panel="inventory" hidden>
+            <section class="work-card page-placeholder">
+              <h2>재고 검증</h2>
+              <p>장부 수량과 실사 수량의 차이를 금액으로 환산해 검토 항목을 표시합니다.</p>
+              <div class="mini-table" id="inventoryMiniTable"></div>
+            </section>
+          </section>
+
+          <section class="page" id="page-history" data-page-panel="history" hidden>
+            <section class="work-card page-placeholder">
+              <h2>생성 이력</h2>
+              <p>실제 운영본에서는 산출물, 검증 결과, 재현성 패키지를 남기지만 공개본은 샘플 이력만 표시합니다.</p>
+              <div class="timeline">
+                <div><strong>2026-06 샘플 실행</strong><span>검증 10건 · 중요 차이 2건</span></div>
+                <div><strong>Excel 리포트 생성</strong><span>Summary, Statement Check, Vessel P&L, Inventory</span></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" id="page-settings" data-page-panel="settings" hidden>
+            <section class="work-card page-placeholder">
+              <h2>샘플 설정</h2>
+              <p>민감한 실제 설정 대신 공개 가능한 검증 기준만 보여줍니다.</p>
+              <div class="mini-table">
+                <span>소액 허용 차이</span><strong>1,000</strong>
+                <span>중요 차이 기준</span><strong>100,000 초과</strong>
+                <span>낮은 이익률 검토</span><strong>8% 미만</strong>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

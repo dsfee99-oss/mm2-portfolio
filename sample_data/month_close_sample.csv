@@ -1,0 +1,5 @@
+period,statement,source_amount,ledger_amount,owner,note
+2026-06,Cash and cash equivalents,125000000,125000000,Sample Accounting,Ledger agrees with statement source
+2026-06,Prepaid expenses,32500000,32499000,Sample Accounting,Small rounding difference
+2026-06,Accounts payable,78500000,78950000,Sample Accounting,Needs source reconciliation
+2026-06,Accrued revenue,42000000,42000000,Sample Accounting,Ledger agrees with statement source
