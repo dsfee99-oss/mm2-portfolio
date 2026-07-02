@@ -87,6 +87,7 @@ python -m venv .venv
 
 샘플 데이터는 포트폴리오 시연만을 위한 임의값입니다. 실제 회사 자료, 거래처 자료, 선박 자료, 보고 자료와 연결되어 있지 않습니다.
 
-## 구조 문서
+## 구조와 작업 가이드
 
 전체 구조와 데이터 흐름은 [docs/architecture.md](docs/architecture.md)를 참고하세요.
+공개본 작업 범위와 민감정보 제외 기준은 [AGENTS.md](AGENTS.md)에 정리했습니다.

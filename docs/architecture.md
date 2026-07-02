@@ -14,6 +14,38 @@ flowchart LR
     E --> G["outputs/*.xlsx"]
 ```
 
+## 코드 구조도
+
+```text
+mm2-portfolio/
++-- app.py
+|   +-- /                    브라우저 화면 제공
+|   +-- /api/review          샘플 검증 결과 JSON 반환
+|   +-- /api/report          샘플 Excel 리포트 생성
++-- mm2_portfolio/
+|   +-- sample_loader.py     샘플 CSV 로드와 필수 컬럼 확인
+|   +-- validation.py        명세서 대사, 선박별 손익, 재고 차이 검증
+|   +-- reports.py           검증 결과를 Excel workbook으로 작성
++-- sample_data/             공개 가능한 임의 CSV 데이터
++-- templates/index.html     포트폴리오 데모 화면 구조
++-- static/
+|   +-- app.js               메뉴 전환, API 호출, 결과 렌더링
+|   +-- app.css              업무 화면 스타일
+|   +-- tokens.css           색상, 간격, 글꼴 토큰
++-- tests/                   검증 로직과 Excel 출력 구조 테스트
+```
+
+## 책임 경계
+
+| 계층 | 담당 역할 | 공개본에서 보여주는 역량 |
+|---|---|---|
+| 화면 | 메뉴 전환, 샘플 검증 실행, 결과 표시 | 결산 담당자가 확인해야 할 항목을 화면으로 구조화 |
+| Flask API | 화면 요청을 받고 검증 결과와 Excel 다운로드 제공 | 버튼, API, 계산 모듈, 산출물 흐름 연결 |
+| Loader | CSV 필수 컬럼과 입력 구조 확인 | 원천자료 형식 검증 |
+| Validation | 금액 차이, 이익률, 재고 차이 계산과 상태 분류 | 숫자 검증 기준을 코드로 분리 |
+| Reports | 검증 결과를 여러 시트의 Excel로 작성 | 반복 산출물 생성 자동화 |
+| Tests | 핵심 계산 결과와 Excel 시트 구조 확인 | 회귀 방지를 위한 최소 테스트 |
+
 ## 폴더 역할
 
 | 경로 | 역할 |
